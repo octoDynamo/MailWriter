@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+}
+
+/* Light: light blue on cool whites. Dark: dark blue on navy. accent-2 is the hover / pressed shade. */
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #eef3f9;
+  --border: #dfe6ef;
+  --border-strong: #c7d2e0;
+  --fg: #0f1b2d;
+  --muted: #607089;
+  --accent: #0284c7;
+  --accent-2: #0369a1;
+  --accent-soft: rgb(14 165 233 / 0.1);
+  --ok: #16a34a;
+  --warn: #c2700a;
+  --danger: #dc2626;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #070d1a;
+  --surface: #0d1628;
+  --surface-2: #132036;
+  --border: #1d2c47;
+  --border-strong: #2a3d5f;
+  --fg: #e6edf7;
+  --muted: #8797b2;
+  --accent: #2563eb;
+  --accent-2: #1d4ed8;
+  --accent-soft: rgb(37 99 235 / 0.16);
+  --ok: #22c55e;
+  --warn: #f5a524;
+  --danger: #f87171;
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-bg font-sans text-fg antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-border bg-surface-2/60 px-3.5 py-2.5 text-[14px] leading-relaxed text-fg
+      outline-none transition placeholder:text-muted/70
+      focus:border-accent/60 focus:bg-surface focus:ring-4 focus:ring-accent-soft;
+  }
+  .label { @apply text-[11.5px] font-medium uppercase tracking-[0.06em] text-muted; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5
+      text-[13px] font-medium text-fg transition hover:border-border-strong hover:bg-surface-2
+      disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-ghost { @apply border-transparent bg-transparent hover:border-transparent; }
+  /* Icon buttons of the toolbars (composer options, draft actions) */
+  .tool {
+    @apply inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12.5px] font-medium text-muted transition
+      hover:bg-surface-2 hover:text-fg disabled:pointer-events-none disabled:opacity-40;
+  }
+  .chip {
+    @apply rounded-full border border-border bg-surface px-3 py-1 text-[12.5px] text-muted transition
+      hover:border-accent/50 hover:bg-accent-soft hover:text-fg disabled:pointer-events-none disabled:opacity-40;
+  }
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background: var(--accent);
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink { to { visibility: hidden; } }
+
+::selection { background: var(--accent-soft); }
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }

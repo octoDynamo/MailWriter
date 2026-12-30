@@ -1,0 +1,12 @@
+# Personal: your profile, the model built from it, and your documents
+profil.txt
+Modelfile
+*.bak
+documents/
+
+# Installed or generated
+node_modules/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+.env*
